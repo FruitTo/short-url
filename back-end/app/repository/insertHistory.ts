@@ -1,6 +1,6 @@
 import dbConnect from "../config/dbConnect";
 
-export default async function historyRepo(id: string, full_url:string, short_url: string, file_path: string, qrcode_url:string, create_at: string): Promise<void> {
+export default async function insertHistoryRepo(id: string, full_url:string, short_url: string, file_path: string, qrcode_url:string, create_at: string): Promise<void> {
     const client = await dbConnect();
     try {
         await client.query(

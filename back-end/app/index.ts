@@ -4,23 +4,23 @@ import path from "path"
 import "dotenv/config"
 
 import shortUrlRoute from "./routes/shortUrlRoute"
-import { redirectRoute } from "./routes/redirectRoute"
+import redirectRoute from "./routes/redirectRoute"
+import historyRoute from "./routes/historyRoute"
+import deleteRoute from "./routes/deleteRoute"
 
 const app: Express = express();
 app.use(cors())
    .use(express.urlencoded())
    .use(express.json())
 
+// Set static directory.
 app.use("/qrcode", express.static(path.join(__dirname, "/", "qrcode")));
 
 try {
    shortUrlRoute(app);
-   redirectRoute(app);
-}catch(error) {
-   console.log(error);
-}
+   historyRoute(app);
+   deleteRoute(app);
 
-try {
    redirectRoute(app);
 }catch(error) {
    console.log(error);

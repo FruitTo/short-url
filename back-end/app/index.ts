@@ -1,19 +1,27 @@
 import express, { Express } from "express"
 import cors from "cors"
+import path from "path"
 import "dotenv/config"
 
-import urlRoute from "./routes/urlRoute"
-import root from "./routes/root"
+import shortUrlRoute from "./routes/shortUrlRoute"
+import { redirectRoute } from "./routes/redirectRoute"
 
 const app: Express = express();
 app.use(cors())
    .use(express.urlencoded())
    .use(express.json())
 
-root(app);
+app.use("/qrcode", express.static(path.join(__dirname, "/", "qrcode")));
 
 try {
-   urlRoute(app);
+   shortUrlRoute(app);
+   redirectRoute(app);
+}catch(error) {
+   console.log(error);
+}
+
+try {
+   redirectRoute(app);
 }catch(error) {
    console.log(error);
 }

@@ -4,7 +4,7 @@
 
 ### 1) Clone localhost branch
 ```bash
-git clone -b localhost --single-branch git@github.com:FruitTo/short-url.git
+git clone https://github.com/FruitTo/short-url.git
 cd short-url
 ```
 

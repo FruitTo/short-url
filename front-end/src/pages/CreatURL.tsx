@@ -1,8 +1,10 @@
 import "../App.css"
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useCopyToClipboard } from "../hook/Copy";
 
 const CreateURL = () => {
+    const { copy, isCopied } = useCopyToClipboard();
     const [url, setURL] = useState("");
     const [shortURL, setShortURL] = useState("");
     const [qrCodeUrl, setQrCodeUrl] = useState("");
@@ -47,11 +49,16 @@ const CreateURL = () => {
                 {shortURL && qrCodeUrl && (
                     <>
                         <div className="w-7/10 h-15 flex">
-                            <input disabled value={shortURL} className="text-2xl border-2 border-zinc-400  w-9/10 text-zinc-500 p-2 bg-zinc-100 placeholder-zinc-400" type="text" />
-                            <button className="bg-green-400 hover:bg-green-700 cursor-pointer  w-1/10 font-bold" onClick={() => navigator.clipboard.writeText(shortURL)} >Copy</button>
+                            <button
+                                className="bg-green-400 hover:bg-green-700 cursor-pointer w-1/10 font-bold"
+                                onClick={() => copy(shortURL)} 
+                            >
+                                {isCopied ? "Copied!" : "Copy Link"}
+                            </button>
                         </div>
+
                         <div className="w-4/5 flex m-5 items-center justify-center">
-                            <img src={qrCodeUrl || undefined} alt="QR Code" className="mr-4 w-3/10  border-2 border-gray-400 rounded-lg" />
+                            <img src={qrCodeUrl || undefined} alt="QR Code" className="mr-4 w-3/10 border-2 border-gray-400 rounded-lg" />
                         </div>
                     </>
                 )}

@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import deleteRepo from "../repository/delete";
+import deleteRepo from "../repository/deleteRepo";
 import { unlink } from "fs/promises";
 
 export default async function deleteControll(req: Request, res: Response) {

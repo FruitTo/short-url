@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import historyRepo from "../repository/history";
+import historyRepo from "../repository/historyRepo";
 
 
 export default async function historyControll(req: Request, res: Response) {

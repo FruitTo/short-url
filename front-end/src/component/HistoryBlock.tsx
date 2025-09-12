@@ -35,7 +35,7 @@ const HistoryBlock = ({ id, created_at, shortUrl, qrCodeUrl, clicked }: HistoryB
             </div>
             <img src={qrCodeUrl} alt="QR Code" className="w-50 h-50 mb-4" />
             <p className="text-gray-700 text-2xl mb-2">ID: {id}</p>
-            <div className="flex flex-col text-2xl">
+            <div className="flex flex-col text-1xl">
                 <p className="text-gray-700 mb-1">Date: {created_at}</p>
                 <p
                     className="text-blue-600 mb-1 cursor-pointer transition-colors"

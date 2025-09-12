@@ -31,6 +31,11 @@ const CreateURL = () => {
     return (
         <div className="flex justify-center items-center w-screen h-screen">
             <div className="flex flex-col items-center w-1/2 h-auto bg-amber-50 rounded-3xl p-6">
+                <div className="flex w-full justify-end " >
+                    <Link to={"/"} className="flex justify-center items-center mr-10 bg-green-400 hover:bg-green-700 h-10 w-1/10 font-bold rounded-3xl">
+                        <p>Back</p>
+                    </Link>
+                </div>
                 <Link to={"/"} className="flex">
                     <img className="h-50 w-50" src="../../public/short-url.png" />
                 </Link>

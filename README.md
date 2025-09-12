@@ -51,17 +51,15 @@ Server : 3000 is online.
 
 ```sql
 CREATE TABLE public.history (
-  id varchar(10) NOT NULL,
-  full_url varchar(500) NOT NULL,
-  short_url varchar(100) NOT NULL,
-  file_path varchar(100) NOT NULL,
-  qrcode_url varchar(100) NOT NULL,
-  clicked int4 DEFAULT 0 NOT NULL,
-  created_at varchar(10) NOT NULL,
-  CONSTRAINT history_file_path_key UNIQUE (file_path),
-  CONSTRAINT history_pkey PRIMARY KEY (id),
-  CONSTRAINT history_qrcode_url_key UNIQUE (qrcode_url),
-  CONSTRAINT history_short_url_key UNIQUE (short_url)
+	id varchar(10) NOT NULL,
+	full_url varchar(500) NOT NULL,
+	short_url varchar(100) NOT NULL,
+	qrcode_url varchar(100) NOT NULL,
+	clicked int4 DEFAULT 0 NOT NULL,
+	created_at varchar(10) NOT NULL,
+	CONSTRAINT history_pkey PRIMARY KEY (id),
+	CONSTRAINT history_qrcode_url_key UNIQUE (qrcode_url),
+	CONSTRAINT history_short_url_key UNIQUE (short_url)
 );
 ```
 

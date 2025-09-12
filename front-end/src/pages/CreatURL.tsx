@@ -49,9 +49,10 @@ const CreateURL = () => {
                 {shortURL && qrCodeUrl && (
                     <>
                         <div className="w-7/10 h-15 flex">
+                            <input disabled value={shortURL} className="text-2xl border-2 border-zinc-400 w-9/10 text-zinc-500 p-2 bg-zinc-100 placeholder-zinc-400" type="text" />
                             <button
                                 className="bg-green-400 hover:bg-green-700 cursor-pointer w-1/10 font-bold"
-                                onClick={() => copy(shortURL)} 
+                                onClick={() => copy(shortURL)}
                             >
                                 {isCopied ? "Copied!" : "Copy Link"}
                             </button>

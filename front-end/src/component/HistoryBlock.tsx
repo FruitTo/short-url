@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useCopyToClipboard } from "../hook/Copy";
 
 type HistoryBlockProps = {
     id: string
@@ -9,6 +10,7 @@ type HistoryBlockProps = {
 };
 
 const HistoryBlock = ({ id, created_at, shortUrl, qrCodeUrl, clicked }: HistoryBlockProps) => {
+    const { copy } = useCopyToClipboard();
     const [del, setDel] = useState(false);
     const path = "http://34.134.164.246:3000/delete/" + id;
     useEffect(() => {
@@ -37,7 +39,7 @@ const HistoryBlock = ({ id, created_at, shortUrl, qrCodeUrl, clicked }: HistoryB
                 <p className="text-gray-700 mb-1">Date: {created_at}</p>
                 <p
                     className="text-blue-600 mb-1 cursor-pointer transition-colors"
-                    onClick={ (e) => (navigator.clipboard.writeText(shortUrl), e.currentTarget.classList.replace('text-blue-600', 'text-green-600'))}
+                    onClick={ (e) => (copy(shortUrl), e.currentTarget.classList.replace('text-blue-600', 'text-green-600'))}
                 >
                     Short URL: {shortUrl}
                 </p>

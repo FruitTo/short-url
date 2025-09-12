@@ -14,8 +14,8 @@ export default async function dbConnect():Promise<Client>{
             port: Number(process.env.PG_PORT),
             password: process.env.PG_PASSWORD,
             host: process.env.PG_HOST,
-            ssl: { rejectUnauthorized: false },
-            // ssl: true,  
+            // ssl: { rejectUnauthorized: false },
+            ssl: false,  
         })
         await client.connect();
         return client ;

@@ -11,11 +11,14 @@ const HomePage = () => {
                         <p className="text-8xl font-light text-zinc-400 hover:text-zinc-600">+</p>
                     </div>
                     <div className="h-full w-3/4 flex justify-center items-center">
-                        <p className="text-zinc-400 hover:text-zinc-600 text-4xl">Create New URL</p>
+                        <p className="text-zinc-400 hover:text-zinc-600 text-4xl">Paste a long URL to shorten</p>
                     </div>
                 </Link>
-                <Link to={"/history-url"} className="flex mt-10 justify-center items-center rounded-2xl bg-blue-600 hover:bg-blue-800 w-1/3 h-1/6">
-                    <p className="font-bold text-2xl">History</p>
+                <Link
+                    to="/history-url"
+                    className="mt-10 inline-flex items-center justify-center rounded-2xl bg-blue-600 text-white hover:bg-blue-800 transition-colors duration-200 w-1/2 md:w-1/3 h-16 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                >
+                    <span className="font-bold text-2xl">History</span>
                 </Link>
             </div>
         </div>

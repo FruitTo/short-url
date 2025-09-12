@@ -39,9 +39,9 @@ const CreateURL = () => {
                 <Link to={"/"} className="flex">
                     <img className="h-50 w-50" src="../../public/short-url.png" />
                 </Link>
-                <h1 className="text-gray-800 font-bold text-6xl mb-10">Create your short URL</h1>
+                <h1 className="text-gray-800 font-bold text-6xl mb-10">Create a short URL</h1>
                 <div className="w-7/10 h-15 flex mb-10">
-                    <input onChange={(e) => { setURL(e.target.value) }} className="text-2xl border-2 border-zinc-400  w-9/10 text-zinc-950 p-2 placeholder-zinc-400" placeholder="Put your URL here." type="text" />
+                    <input onChange={(e) => { setURL(e.target.value) }} className="text-2xl border-2 border-zinc-400  w-9/10 text-zinc-950 p-2 placeholder-zinc-400" placeholder="Paste your URL here." type="text" />
                     <button className="bg-green-400 hover:bg-green-700 cursor-pointer  w-1/10 font-bold" onClick={shortenURL}>Enter</button>
                 </div>
                 {shortURL && qrCodeUrl && (

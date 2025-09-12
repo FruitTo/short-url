@@ -12,7 +12,7 @@ const CreateURL = () => {
     const shortenURL = async () => {
         try {
             if (url != "") {
-                const response = await fetch("http://34.134.164.246:3000/short-url", {
+                const response = await fetch("http://localhost:3000/short-url", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",

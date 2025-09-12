@@ -12,7 +12,7 @@ type HistoryBlockProps = {
 const HistoryBlock = ({ id, created_at, shortUrl, qrCodeUrl, clicked }: HistoryBlockProps) => {
     const { copy } = useCopyToClipboard();
     const [del, setDel] = useState(false);
-    const path = "http://34.134.164.246:3000/delete/" + id;
+    const path = "http://localhost:3000/delete/" + id;
     useEffect(() => {
         const deleteUrl = async () => {
             if (!del) return;

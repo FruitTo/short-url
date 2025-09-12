@@ -14,7 +14,7 @@ const History = () => {
     useEffect(() => {
         const fetchHistory = async () => {
             try {
-                const response = await fetch("http://localhost:3000/history");
+                const response = await fetch("http://34.134.164.246:3000/history");
                 const rows = await response.json();
                 setHistoryArr(rows);
             } catch (error) {

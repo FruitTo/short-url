@@ -16,5 +16,7 @@ export default async function redirectRepo(id: string): Promise<string | null> {
   } catch (error) {
     console.error(error);
     return null;
+  } finally {
+    await client.end();
   }
 }

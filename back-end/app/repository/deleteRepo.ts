@@ -6,6 +6,8 @@ export default async function deleteRepo(id: string): Promise<void> {
         [id]);
     } catch (error) {
         console.log(error)
+    } finally {
+        await client.end();
     }
 
 }

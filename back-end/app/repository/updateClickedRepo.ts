@@ -11,5 +11,7 @@ export default async function updateClickedRepo(id: string): Promise<void> {
 
     } catch (error) {
         console.error(error);
+    } finally {
+        await client.end();
     }
 }

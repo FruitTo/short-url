@@ -9,5 +9,7 @@ export default async function insertHistoryRepo(id: string, full_url:string, sho
         );
     }catch(error){
         console.log(error)
+    } finally {
+        await client.end();
     }
 }

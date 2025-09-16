@@ -7,6 +7,8 @@ export default async function historyRepo(): Promise<any> {
 
     } catch (error) {
         console.log(error)
+    } finally {
+        await client.end();
     }
 
 }
